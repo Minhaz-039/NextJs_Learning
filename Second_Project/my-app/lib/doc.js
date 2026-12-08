@@ -12,6 +12,7 @@ export function getDocument() {
     const id = fileName.replace(/\.md$/, "");
     const fullPath = path.join(postDirectory, fileName);
     const fileContents = fs.readFileSync(fullPath, "utf8");
+    // Use gray-matter to parse the post metadata section
     const matterResult = matter(fileContents);
     return {
       id,
